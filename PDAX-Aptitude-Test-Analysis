@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Test Performance Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #4b5563;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Aptitude Test Performance Analysis</h1>
+            <p class="text-lg text-gray-600 mt-2">An overview of candidate performance and test effectiveness.</p>
+        </header>
+
+        <main>
+            <section id="test-trial-results" class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 text-center text-gray-700">Test Trial Results</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card stat-card bg-blue-50">
+                        <div class="stat-icon text-blue-500">👥</div>
+                        <div class="stat-value text-blue-600">12</div>
+                        <div class="stat-label">Selected Employees</div>
+                    </div>
+                    <div class="card stat-card bg-green-50">
+                        <div class="stat-icon text-green-500">🎯</div>
+                        <div class="stat-value text-green-600">15.5</div>
+                        <div class="stat-label">Average Score (out of 20)</div>
+                    </div>
+                    <div class="card stat-card bg-yellow-50">
+                        <div class="stat-icon text-yellow-500">📊</div>
+                        <div class="stat-value text-yellow-600">0.73</div>
+                        <div class="stat-label">Test Reliability (KR-20)</div>
+                    </div>
+                    <div class="card stat-card bg-red-50">
+                        <div class="stat-icon text-red-500">📏</div>
+                        <div class="stat-value text-red-600">±1.62</div>
+                        <div class="stat-label">Standard Error of Measurement</div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="grid grid-cols-1 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Score Interpretation</h3>
+                    <p class="text-gray-600 mb-4">This table provides a classification of candidate scores, offering guidance on their suitability for the Associate role based on performance.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-4 font-semibold text-gray-600">Score Range</th>
+                                    <th class="p-4 font-semibold text-gray-600">Classification</th>
+                                    <th class="p-4 font-semibold text-gray-600">Interpretation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-green-100"><td class="p-4 font-medium">19–20</td><td class="p-4 font-semibold">Highly Recommended</td><td class="p-4">This score indicates an exceptional candidate who is an ideal fit.</td></tr>
+                                <tr class="bg-blue-100"><td class="p-4 font-medium">16–18</td><td class="p-4 font-semibold">Recommended</td><td class="p-4">This score indicates a strong candidate who is well-suited for the role.</td></tr>
+                                <tr class="bg-yellow-100"><td class="p-4 font-medium">13–15</td><td class="p-4 font-semibold">Qualified</td><td class="p-4">This score indicates a candidate who meets the minimum requirements, but may have some areas for improvement.</td></tr>
+                                <tr class="bg-red-100"><td class="p-4 font-medium">11–12</td><td class="p-4 font-semibold">Not Recommended</td><td class="p-4">This score indicates a candidate who does not meet the necessary criteria, but may still be considered depending on the decision of the Hiring Manager.</td></tr>
+                                <tr class="bg-red-200"><td class="p-4 font-medium">10 and Below</td><td class="p-4 font-semibold">Not a Fit</td><td class="p-4">The candidate is missing key skills and/or experience, making them unable to perform the core functions of the role.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <section id="item-performance-breakdown" class="mb-12">
+                <div class="card">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-700">Item Performance Analysis</h2>
+                    <p class="mb-6 text-gray-600">This table details the difficulty and discrimination of each test item. Items with low discrimination are candidates for revision or removal to improve the overall test quality.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-4 font-semibold text-gray-600">Item</th>
+                                    <th class="p-4 font-semibold text-gray-600">Difficulty (pi)</th>
+                                    <th class="p-4 font-semibold text-gray-600">Discrimination (D)</th>
+                                    <th class="p-4 font-semibold text-gray-600">Interpretation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="p-4">1</td><td class="p-4">0.67</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">2</td><td class="p-4">0.83</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">3</td><td class="p-4">0.83</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">4</td><td class="p-4">0.75</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">5</td><td class="p-4">0.67</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">6</td><td class="p-4">0.92</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">7</td><td class="p-4">0.92</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">8</td><td class="p-4">0.75</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">9</td><td class="p-4">0.83</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">10</td><td class="p-4">0.92</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">11</td><td class="p-4">0.92</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">12</td><td class="p-4">0.67</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">13</td><td class="p-4">0.75</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">14</td><td class="p-4">0.75</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">15</td><td class="p-4">0.67</td><td class="p-4">0.67</td><td class="p-4">Excellent. Differentiates very well.</td></tr>
+                                <tr><td class="p-4">16</td><td class="p-4">0.83</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">17</td><td class="p-4">0.92</td><td class="p-4">0.00</td><td class="p-4">Floor Item</td></tr>
+                                <tr><td class="p-4">18</td><td class="p-4">0.67</td><td class="p-4">0.67</td><td class="p-4">Excellent. Differentiates very well.</td></tr>
+                                <tr><td class="p-4">19</td><td class="p-4">0.75</td><td class="p-4">0.33</td><td class="p-4">Acceptable. Differentiates well.</td></tr>
+                                <tr><td class="p-4">20</td><td class="p-4">0.33</td><td class="p-4">0.67</td><td class="p-4">Excellent. Differentiates very well.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-gray-600"><strong class="font-semibold text-gray-800">Note:</strong> Floor items are baseline questions for the Aptitude test. The total number of Floor items (n=7) serves as a minimum level of qualification that an applicant must possess to qualify for an Associate role.</p>
+                </div>
+            </section>
+            
+            <section id="gemini-assistant" class="mt-12">
+                <div class="card bg-gray-100">
+                    <h2 class="text-2xl font-bold mb-4 text-gray-700">Gemini Hiring Assistant</h2>
+                    <p class="mb-6 text-gray-600">Use the assistant to get a detailed score interpretation or generate guidance for a development plan.</p>
+                    
+                    <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4 mb-6">
+                        <label for="candidate-score" class="block text-gray-700 font-medium">Enter Score:</label>
+                        <input type="number" id="candidate-score" min="0" max="20" class="flex-grow p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 15">
+                        <button id="interpret-score-btn" class="w-full md:w-auto px-4 py-2 bg-blue-500 text-white rounded-md shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Interpret Score ✨
+                        </button>
+                        <button id="generate-guidance-btn" class="w-full md:w-auto px-4 py-2 bg-purple-500 text-white rounded-md shadow-md hover:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2">
+                            Suggest Development Plan ✨
+                        </button>
+                    </div>
+
+                    <div id="llm-output" class="p-6 bg-white rounded-md shadow-inner text-gray-700 min-h-[100px]">
+                        <p class="text-gray-500">Generated content will appear here...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const interpretScoreBtn = document.getElementById('interpret-score-btn');
+            const generateGuidanceBtn = document.getElementById('generate-guidance-btn');
+            const scoreInput = document.getElementById('candidate-score');
+            const llmOutput = document.getElementById('llm-output');
+            
+            async function callGeminiApi(prompt) {
+                llmOutput.innerHTML = `<div class="p-4 animate-pulse bg-gray-200 rounded-md">Generating response...</div>`;
+                
+                const chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let response;
+                let retries = 0;
+                const maxRetries = 5;
+                let delay = 1000;
+
+                while (retries < maxRetries) {
+                    try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.status === 429) {
+                            retries++;
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2;
+                            continue;
+                        }
+                        if (!response.ok) {
+                             throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        break;
+                    } catch (e) {
+                         llmOutput.innerHTML = `<p class="text-red-500">Error: Unable to connect to the API. Please try again.</p>`;
+                         return null;
+                    }
+                }
+
+                if (response && response.ok) {
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error("Invalid API response structure.");
+                    }
+                } else {
+                    throw new Error("Failed to get a successful response after multiple retries.");
+                }
+            }
+
+            interpretScoreBtn.addEventListener('click', async () => {
+                const score = scoreInput.value;
+                if (score === "" || isNaN(score) || score < 0 || score > 20) {
+                    llmOutput.innerHTML = `<p class="text-red-500">Please enter a valid score between 0 and 20.</p>`;
+                    return;
+                }
+                
+                const scoreTable = `
+| Score Range | Classification | Interpretation |
+|---|---|---|
+| 19–20 | Highly Recommended | This score indicates an exceptional candidate who is an ideal fit. |
+| 16–18 | Recommended | This score indicates a strong candidate who is well-suited for the role. |
+| 13–15 | Qualified | This score indicates a candidate who meets the minimum requirements, but may have some areas for improvement. |
+| 11–12 | Not Recommended | This score indicates a candidate who does not meet the necessary criteria, but may still be considered depending on the decision of the Hiring Manager. |
+| 10 and Below | Not a Fit | The candidate is missing key skills and/or experience, making them unable to perform the core functions of the role. |
+                `;
+                
+                const prompt = `Act as a professional hiring manager. A candidate scored ${score} out of 20 on an aptitude test. Based on the following scoring rubric, provide a concise interpretation of this score. State the candidate's classification and explain what it means. The interpretation should be in a single paragraph, easy to read, and professional.
+
+Scoring Rubric:
+${scoreTable}
+`;
+
+                try {
+                    const text = await callGeminiApi(prompt);
+                    if (text) {
+                        llmOutput.innerHTML = `<h4 class="font-semibold text-lg mb-2">Score Interpretation for a score of ${score}/20:</h4><p>${text}</p>`;
+                    }
+                } catch (e) {
+                    llmOutput.innerHTML = `<p class="text-red-500">Error: ${e.message}</p>`;
+                }
+            });
+
+            generateGuidanceBtn.addEventListener('click', async () => {
+                const score = scoreInput.value;
+                if (score === "" || isNaN(score) || score < 0 || score > 20) {
+                    llmOutput.innerHTML = `<p class="text-red-500">Please enter a valid score between 0 and 20.</p>`;
+                    return;
+                }
+
+                let classification = '';
+                if (score >= 19) classification = 'Highly Recommended';
+                else if (score >= 16) classification = 'Recommended';
+                else if (score >= 13) classification = 'Qualified';
+                else if (score >= 11) classification = 'Not Recommended';
+                else classification = 'Not a Fit';
+
+                const rubric = {
+                    'Highly Recommended': 'This candidate has demonstrated exceptional skills and is an ideal fit. Focus on a fast-tracked onboarding and advanced training path.',
+                    'Recommended': 'This candidate is well-suited for the role. A standard onboarding and training plan is appropriate.',
+                    'Qualified': 'This candidate meets the minimum criteria. A manager should identify specific areas for improvement and a tailored development plan.',
+                    'Not Recommended': 'This candidate does not meet the necessary criteria, but may be considered. A manager should set clear, achievable goals for skill development and monitor progress closely.',
+                    'Not a Fit': 'This candidate lacks the key skills and experience for the core functions of the role. Reconsider the hiring decision or provide a comprehensive, long-term development plan if proceeding.'
+                };
+
+                const prompt = `As a professional hiring manager, a candidate scored ${score} out of 20, which is classified as "${classification}". Given this, provide guidance on how a manager can help the candidate if they still want to proceed. Outline a development plan or a set of actionable steps for a manager to take, referencing the candidate's classification. The response should be a professional and concise paragraph.`;
+
+                try {
+                    const text = await callGeminiApi(prompt);
+                    if (text) {
+                        llmOutput.innerHTML = `<h4 class="font-semibold text-lg mb-2">Manager Guidance for a score of ${score}/20:</h4><p>${text}</p>`;
+                    }
+                } catch (e) {
+                    llmOutput.innerHTML = `<p class="text-red-500">Error: ${e.message}</p>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
